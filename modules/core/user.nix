@@ -28,6 +28,10 @@ in {
       };
     };
   };
+  # HM's dconfSettings runs dconf under dbus-run-session at boot; without this
+  # GIO activates gvfsd on that throwaway bus, and with no XDG_RUNTIME_DIR it
+  # mounts ~/.gvfs, which goes stale when the bus exits.
+  systemd.services."home-manager-${username}".environment.GIO_USE_VFS = "local";
   users.mutableUsers = true;
   users.users.${username} = {
     isNormalUser = true;
