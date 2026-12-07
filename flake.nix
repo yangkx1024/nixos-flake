@@ -29,6 +29,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Prebuilt release binary; the channel URL locks to the immutable per-version tarball.
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nix-flatpak.url = "github:gmodena/nix-flatpak?ref=latest";
 
     openlogi.url = "github:yangkx1024/OpenLogi/nix-cachix?dir=packaging";

@@ -54,6 +54,7 @@ in {
     ];
     shell = pkgs.zsh;
     ignoreShellProgramCheck = true;
+    linger = true;
   };
 
   # Account avatar, read by greeters from the AccountsService IconFile. Without

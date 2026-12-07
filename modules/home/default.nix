@@ -12,6 +12,7 @@
     ./luciole.nix
     ./umbriel
     ./qt.nix
+    ./rex.nix
     ./scripts
     ./ssh.nix
     ./starship.nix
