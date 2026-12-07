@@ -8,8 +8,8 @@
         HostName = "ssh.github.com";
         Port = 443;
         User = "git";
-        # YubiKey-backed key; don't fall back to other keys.
-        IdentityFile = "~/.ssh/id_ed25519_sk";
+        # Don't fall back to other keys.
+        IdentityFile = "~/.ssh/id_ed25519";
         IdentitiesOnly = "yes";
         # Sign with the key file directly so ssh prints "Confirm user presence"
         # in the terminal; via the (gcr) agent the touch request is silent.
