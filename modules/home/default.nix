@@ -22,7 +22,6 @@
     ./virtmanager.nix
     ./noctalia.nix
     ./xdg.nix
-    ./zen-browser.nix
     ./terminals/ghostty.nix
     ./terminals/kitty.nix
   ];

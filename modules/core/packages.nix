@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
   programs = {
     neovim = {
       enable = true;
@@ -83,9 +87,9 @@
     remmina
     scrcpy
     android-tools
-    codex
-    claude-code
-    google-antigravity-cli
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli
     herdr # Agent multiplexer for the terminal
   ];
 }
