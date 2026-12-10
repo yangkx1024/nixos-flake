@@ -14,9 +14,12 @@ in {
     ./rules.nix
   ];
 
-  # settings is an attrset merged from the files above. The package is the
-  # flake's default; the NixOS module installs the same one.
-  programs.umbriel.enable = true;
+  # settings is an attrset merged from the files above. The package is
+  # nixpkgs'; the NixOS module installs the same one.
+  programs.umbriel = {
+    enable = true;
+    package = pkgs.umbriel;
+  };
 
   # The flake dropped build-time validation, and at startup any config error
   # makes Umbriel fall back to its default config. `config validate` fails on

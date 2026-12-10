@@ -8,8 +8,8 @@
 
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    # Main branch rather than nixpkgs' snapshot while Umbriel is young. Built
-    # locally against this nixpkgs (no binary cache), as is its portal.
+    # Only for its Home Manager module (nix-community/home-manager#9956 is
+    # unmerged); the package and portal come from nixpkgs.
     umbriel = {
       url = "github:noctalia-dev/umbriel";
       inputs.nixpkgs.follows = "nixpkgs";
