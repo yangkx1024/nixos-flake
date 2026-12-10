@@ -1,9 +1,5 @@
 {pkgs, ...}: {
-  xdg.portal = {
-    enable = true;
-    extraPortals = [pkgs.xdg-desktop-portal-hyprland];
-    configPackages = [pkgs.hyprland];
-  };
+  xdg.portal.enable = true;
   services = {
     flatpak = {
       enable = true;

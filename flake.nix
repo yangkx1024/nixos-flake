@@ -30,11 +30,6 @@
 
     openlogi.url = "github:yangkx1024/OpenLogi/nix-cachix?dir=packaging";
 
-    alejandra = {
-      url = "github:kamadorueda/alejandra";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     llm-agents.url = "github:numtide/llm-agents.nix";
 
     msime = {
@@ -57,9 +52,7 @@
 
   outputs = {
     nixpkgs,
-    home-manager,
     nix-flatpak,
-    alejandra,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -77,10 +70,7 @@
       nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = {
-          inherit inputs;
-          inherit username;
-          inherit host;
-          inherit vars;
+          inherit inputs username host vars;
           profile = gpuProfile;
         };
         modules = [
@@ -99,9 +89,9 @@
       vm = mkNixosConfig "vm";
     };
 
-    formatter.x86_64-linux = inputs.alejandra.packages.x86_64-linux.default;
+    formatter.${system} = nixpkgs.legacyPackages.${system}.alejandra;
 
     # `nix develop`; shell.nix stays usable on its own through `nix-shell`.
-    devShells.x86_64-linux.default = import ./shell.nix {pkgs = nixpkgs.legacyPackages.x86_64-linux;};
+    devShells.${system}.default = import ./shell.nix {pkgs = nixpkgs.legacyPackages.${system};};
   };
 }

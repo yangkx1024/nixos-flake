@@ -1,15 +1,11 @@
 # Kexuan's NixOS Flake
 
-Personal NixOS + Home Manager configuration. Hyprland desktop, multiple GPU profiles, Noctalia shell.
+Personal NixOS + Home Manager configuration. Hyprland and Umbriel sessions, multiple GPU profiles, Noctalia shell.
 Inspired by [ZaneyOS](https://gitlab.com/Zaney/zaneyos), I simplified the configurations I didn't need.
 
 ## Preview
 
 <video src="https://github.com/user-attachments/assets/ec0d62e5-b740-4097-b62e-b8d20a39ac69" controls width="720"></video>
-
-
-If your viewer does not embed the video inline, open
-[`recording/recording_20260428_100130_compressed.mp4`](recording/recording_20260428_100130_compressed.mp4) directly.
 
 ## Structure
 
@@ -21,14 +17,17 @@ If your viewer does not embed the video inline, open
 │   └── nixos/             # Per-host: hardware.nix + variables.nix (browser, terminal, monitor, hostId)
 ├── profiles/              # GPU profiles — each toggles drivers and imports core/home modules
 │   ├── amd/
+│   ├── amd-nvidia-hybrid/
+│   ├── intel/
+│   ├── nvidia/
+│   ├── nvidia-laptop/
 │   └── vm/
 ├── modules/
 │   ├── core/              # System-level modules (boot, network, fonts, packages, services, ...)
 │   ├── drivers/           # GPU driver modules (amd, nvidia, nvidia-prime, hybrid, intel, vm)
-│   └── home/              # Home Manager modules (hyprland, terminals, fastfetch, noctalia, ...)
-├── fonts/                 # Bundled fonts
-├── wallpapers/
-└── recording/             # Demo recordings
+│   └── home/              # Home Manager modules (hyprland, umbriel, terminals, noctalia, ...)
+├── pkgs/                  # Local packages (immurok, gtk3-colorreload)
+└── wallpapers/
 ```
 
 `flake.nix` exposes six `nixosConfigurations` built from a single `mkNixosConfig` helper:
@@ -94,5 +93,5 @@ nix fmt
 
 ## Note
 
-I disabled `hypridle` and `hyprlock`, as I prefer using the Noctalia shell's idle management and lock screens.
-If you find there is no idle management after you install this flake, go Noctalia shell settings and enable it.
+There is no `hypridle` or `hyprlock`: idle management and the lock screen are Noctalia's, configured in
+`modules/home/noctalia.nix` (`idle.behavior`).

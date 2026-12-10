@@ -1,5 +1,6 @@
 {pkgs, ...}: {
   nix = {
+    channel.enable = false;
     # Dedup the store on a timer (Persistent, idle IO) instead of hashing every
     # file inline on each store write, which made writes ~50% slower.
     optimise.automatic = true;

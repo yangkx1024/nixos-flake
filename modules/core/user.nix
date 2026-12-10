@@ -77,5 +77,8 @@ in {
     };
   };
   environment.shells = [pkgs.zsh];
+  # zsh is set up by home-manager, not programs.zsh, so nothing links the
+  # completions that system packages ship (nh, tailscale, systemctl, ...).
+  environment.pathsToLink = ["/share/zsh"];
   nix.settings.allowed-users = ["${username}"];
 }
