@@ -7,5 +7,8 @@
     bluetooth.enable = true;
     bluetooth.powerOnBoot = true;
   };
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="usb", KERNEL=="usb[0-9]*", KERNELS=="0000:c5:00.3", ATTR{power/wakeup}="enabled"
+  '';
   local.hardware-clock.enable = false;
 }
