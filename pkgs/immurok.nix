@@ -18,16 +18,16 @@
 in
   rustPlatform.buildRustPackage (finalAttrs: {
     pname = "immurok";
-    version = "0.9.4";
+    version = "0.9.5-beta";
 
     src = fetchFromGitHub {
       owner = "immurok";
       repo = "app-linux-rs";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-DyPXYTilZvw3XYPZTerdHP2q3uWNXGm2MAXv5BkotNg=";
+      hash = "sha256-buFmAEOkUQ8gOHOJwMRnmAAgNamNCX3imtAZwvYiHqs=";
     };
 
-    cargoHash = "sha256-iohheKYsPlw+LuZVz+900Adbr22RM4/Yqtn6K2d3oSA=";
+    cargoHash = "sha256-n+nCB1Pux+iQvhalZI31DUH/iedX0fWLWRLCxtzH00w=";
 
     nativeBuildInputs = [
       pkg-config
