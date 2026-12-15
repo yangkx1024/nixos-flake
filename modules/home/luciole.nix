@@ -1,5 +1,3 @@
-{inputs, ...}: {
-  imports = [inputs.luciole.homeModules.default];
-
-  programs.luciole.enable = true;
+{pkgs, ...}: {
+  home.packages = [pkgs.luciole];
 }

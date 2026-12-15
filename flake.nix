@@ -15,11 +15,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    luciole = {
-      url = "github:noctalia-dev/luciole";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Prebuilt release binary; the channel URL locks to the immutable per-version tarball.
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
