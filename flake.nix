@@ -23,8 +23,6 @@
 
     nix-flatpak.url = "github:gmodena/nix-flatpak?ref=latest";
 
-    openlogi.url = "github:yangkx1024/OpenLogi/nix-cachix?dir=packaging";
-
     llm-agents.url = "github:numtide/llm-agents.nix";
 
     msime = {

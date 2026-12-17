@@ -11,7 +11,6 @@
     ./nh.nix
     ./umbriel.nix
     ./nix-ld.nix
-    ./openlogi.nix
     ./packages.nix
     ./printing.nix
     ./greetd.nix
