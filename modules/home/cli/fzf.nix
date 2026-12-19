@@ -21,8 +21,9 @@
   themeFile = "${config.xdg.configHome}/fzf/themes/noctalia.sh";
   loadTheme = ''
     if [ -r "${themeFile}" ]; then
-      export FZF_DEFAULT_OPTS=${lib.escapeShellArg (lib.concatStringsSep " " config.programs.fzf.defaultOptions)}
+      FZF_DEFAULT_OPTS=
       . "${themeFile}"
+      export FZF_DEFAULT_OPTS=${lib.escapeShellArg (lib.concatStringsSep " " config.programs.fzf.defaultOptions)}" $FZF_DEFAULT_OPTS"
     fi
   '';
 in {
