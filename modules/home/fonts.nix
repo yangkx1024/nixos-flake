@@ -7,6 +7,7 @@
   # system default-font aliases have to exist at the user level too.
   fonts.fontconfig.defaultFonts = osConfig.fonts.fontconfig.defaultFonts;
   fonts.fontconfig.configFile.local = {
+    enable = true;
     text = osConfig.fonts.fontconfig.localConf;
     priority = 51;
   };
