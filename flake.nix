@@ -41,6 +41,11 @@
       url = "git+https://codeberg.org/wvhulle/bootvine";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    immurok-src = {
+      url = "github:immurok/app-linux-rs/v0.9.7-beta";
+      flake = false;
+    };
   };
 
   outputs = {

@@ -1,9 +1,10 @@
 {
   config,
+  inputs,
   pkgs,
   ...
 }: let
-  immurok = pkgs.callPackage ../../pkgs/immurok.nix {};
+  immurok = pkgs.callPackage ../../pkgs/immurok.nix {inherit (inputs) immurok-src;};
   pamModule = "${immurok}/lib/security/pam_immurok.so";
 in {
   # immurok BLE fingerprint key: touch the sensor instead of typing the

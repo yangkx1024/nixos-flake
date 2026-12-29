@@ -1,7 +1,6 @@
 {
   lib,
   rustPlatform,
-  fetchFromGitHub,
   pkg-config,
   glib,
   gobject-introspection,
@@ -13,21 +12,17 @@
   python3,
   libnotify,
   systemd,
+  immurok-src,
 }: let
   python = python3.withPackages (ps: [ps.dbus-fast ps.pygobject3]);
 in
-  rustPlatform.buildRustPackage (finalAttrs: {
+  rustPlatform.buildRustPackage {
     pname = "immurok";
-    version = "0.9.5-beta";
+    version = (lib.importTOML "${immurok-src}/crates/immurok-cli/Cargo.toml").package.version;
 
-    src = fetchFromGitHub {
-      owner = "immurok";
-      repo = "app-linux-rs";
-      tag = "v${finalAttrs.version}";
-      hash = "sha256-buFmAEOkUQ8gOHOJwMRnmAAgNamNCX3imtAZwvYiHqs=";
-    };
+    src = immurok-src;
 
-    cargoHash = "sha256-n+nCB1Pux+iQvhalZI31DUH/iedX0fWLWRLCxtzH00w=";
+    cargoLock.lockFile = "${immurok-src}/Cargo.lock";
 
     nativeBuildInputs = [
       pkg-config
@@ -97,4 +92,4 @@ in
       platforms = lib.platforms.linux;
       mainProgram = "immurok-gui";
     };
-  })
+  }
