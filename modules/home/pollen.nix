@@ -142,7 +142,14 @@ in {
   config.home.extraDependencies = [
     (pkgs.runCommandLocal "pollen-config-check" {} ''
       export HOME=$PWD XDG_RUNTIME_DIR=$PWD
-      ${lib.getExe' pollen.pollen-desktop "pollen-desktop"} config validate ${configFile}
+      ${lib.getExe' pollen.pollen-desktop "pollen-desktop"} config validate ${configFile} >log 2>&1 || {
+        cat log
+        exit 1
+      }
+      cat log
+      if grep -q '^warning:' log; then
+        exit 1
+      fi
       touch $out
     '')
   ];

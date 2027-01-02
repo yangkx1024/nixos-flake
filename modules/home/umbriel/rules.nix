@@ -81,8 +81,6 @@ in {
           }))
       ]
 
-      (translucent [{title = "^Authentication Required$";}] floating)
-
       [
         (rule {app_id = ''^(mpv|com\.github\.rafostar\.Clapper)$'';} floating)
 
@@ -126,7 +124,7 @@ in {
     # joined to the screen frame follows the frame's.
     layer_rule = [
       {
-        match.namespace = "^pollen-(bar-.+|screen-frame|attached-panel|panel|notification|osd)$";
+        match.namespace = "^pollen-(bar-.+|screen-frame|attached-panel|panel|notification|osd|polkit)$";
         blur_optimized = false;
       }
     ];
