@@ -5,6 +5,12 @@
 }: let
   pollen = inputs.pollen.packages.${pkgs.stdenv.hostPlatform.system};
 in {
+  imports = [inputs.pollen.nixosModules.pollen-login];
+
+  # Login screen for every Wayland session. Its look comes from Settings →
+  # Power & Security → Login Screen → Match desktop appearance, not from here.
+  services.displayManager.pollen-login.enable = true;
+
   # The Pollen session; Hyprland + Noctalia stays beside it. Its desktop
   # needs the Umbriel and toolkit of the same release, hence Pollen's
   # compositor and portal in place of nixpkgs'. Luciole is in

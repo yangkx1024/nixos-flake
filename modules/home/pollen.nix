@@ -7,7 +7,6 @@
 }: let
   pollen = inputs.pollen.packages.${pkgs.stdenv.hostPlatform.system};
   home = config.home.homeDirectory;
-  tomlFormat = pkgs.formats.toml {};
 
   sysmon = stat: {
     type = "sysmon";
@@ -15,14 +14,14 @@
     visualization = "none";
   };
 
-  configFile = tomlFormat.generate "pollen-config.toml" config.programs.pollen.settings;
+  configFile = config.xdg.configFile."pollen/config.toml".source;
 in {
-  # Pollen has no Home Manager module; this stands in for one so other
-  # modules can add to the settings (icon-theme.nix).
-  options.programs.pollen.settings = lib.mkOption {
-    inherit (tomlFormat) type;
-    default = {};
-    description = "Written to $XDG_CONFIG_HOME/pollen/config.toml.";
+  imports = [inputs.pollen.homeModules.pollen];
+
+  # NixOS installs the desktop (modules/core/pollen.nix).
+  config.programs.pollen = {
+    enable = true;
+    package = null;
   };
 
   # Port of modules/home/noctalia.nix, which now only serves the Hyprland
@@ -136,8 +135,6 @@ in {
       "system"
     ];
   };
-
-  config.xdg.configFile."pollen/config.toml".source = configFile;
 
   config.home.extraDependencies = [
     (pkgs.runCommandLocal "pollen-config-check" {} ''

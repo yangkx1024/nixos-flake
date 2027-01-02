@@ -3,7 +3,7 @@
   pkgs,
   ...
 }: {
-  # Session next to Hyprland; noctalia-greeter's session picker lists both
+  # Session next to Hyprland; the login screen's session picker lists both
   # and remembers the last one.
   programs.umbriel.enable = true;
 

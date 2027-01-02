@@ -7,7 +7,7 @@
   };
 
   # Touch the YubiKey instead of typing the password for sudo. Enabled only for
-  # sudo: the global u2f.enable would also cover greetd login, where a touch
+  # sudo: the global u2f.enable would also cover the login screen, where a touch
   # login leaves the GNOME keyring locked (it unlocks from the typed password).
   # "sufficient": with the key unplugged, sudo falls back to the password.
   # Register the key once with: pamu2fcfg > ~/.config/Yubico/u2f_keys

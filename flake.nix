@@ -8,13 +8,6 @@
 
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    # Only for its Home Manager module (nix-community/home-manager#9956 is
-    # unmerged); the package and portal come from pollen.
-    umbriel = {
-      url = "github:noctalia-dev/umbriel";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     pollen = {
       url = "github:noctalia-dev/pollen";
       inputs.nixpkgs.follows = "nixpkgs";

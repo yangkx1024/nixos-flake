@@ -9,7 +9,7 @@
   cfg = config.programs.umbriel;
 in {
   imports = [
-    inputs.umbriel.homeModules.default
+    inputs.pollen.homeModules.umbriel
     ./binds.nix
     ./config.nix
     ./rules.nix
@@ -22,7 +22,7 @@ in {
     inherit (osConfig.programs.umbriel) package;
   };
 
-  # The flake dropped build-time validation, and at startup any config error
+  # The module does no build-time validation, and at startup any config error
   # makes Umbriel fall back to its default config. `config validate` fails on
   # any warning, including unknown actions and bad regexes.
   home.extraDependencies = let
