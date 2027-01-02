@@ -15,7 +15,7 @@
 
   # Hyprland's "0.9 0.8" active/inactive opacity pair, plus whatever else the
   # group's windows get (body). Unlike niri's is-active, is_focused may also
-  # turn false while a Noctalia panel has keyboard focus.
+  # turn false while a Pollen panel has keyboard focus.
   translucent = matches: body:
     lib.concatMap (m: [
       (rule m (body
@@ -28,11 +28,11 @@
     matches;
 
   terminals = [{app_id = import ./terminals.nix;}];
-  fileManagers = [{app_id = ''^([Tt]hunar|org\.gnome\.Nautilus|[Pp]cmanfm-qt|dev\.noctalia\.luciole)$'';}];
+  fileManagers = [{app_id = ''^(org\.gnome\.Nautilus|[Pp]cmanfm-qt|dev\.noctalia\.luciole)$'';}];
   settings = [
     {
       app_id = [
-        ''^dev\.noctalia\.Noctalia$''
+        ''^dev\.noctalia\.Pollen\.Settings$''
         ''^io\.missioncenter\.MissionCenter$''
         "^(gnome-disks|wihotspot(-gui)?)$"
         ''^org\.gnome\.seahorse\.Application$''
@@ -79,14 +79,6 @@ in {
               height = 680;
             };
           }))
-
-        # Thunar's dialogs (progress, properties, ...): every Thunar window
-        # whose title isn't the main window's "<dir> - Thunar".
-        (rule {
-            app_id = "^[Tt]hunar$";
-            title = "^(?!.*[Tt]hunar)";
-          }
-          floating)
       ]
 
       (translucent [{title = "^Authentication Required$";}] floating)
@@ -129,23 +121,14 @@ in {
       ]
     ];
 
-    # Umbriel lacks ext-background-effect, so Noctalia's blur is a layer rule.
-    # The bar keeps the optimized blur: its exclusive zone means only
-    # wallpaper is ever behind it. Panels, notifications and OSDs open over
-    # windows.
-    layer_rule = let
-      blur = {
-        blur = true;
-        blur_ignore_alpha = 0.5;
-        blur_popups = true;
-      };
-    in [
-      (blur // {match.namespace = "^noctalia-(bar-.+|dock|desktop-widget-.*)$";})
-      (blur
-        // {
-          match.namespace = "^noctalia-(panel|attached-panel|notification|osd)$";
-          blur_optimized = false;
-        })
+    # Pollen's own surfaces open over windows too. An attached panel is drawn
+    # as one shape with its bar and follows the bar's choice, as anything
+    # joined to the screen frame follows the frame's.
+    layer_rule = [
+      {
+        match.namespace = "^pollen-(bar-.+|screen-frame|attached-panel|panel|notification|osd)$";
+        blur_optimized = false;
+      }
     ];
   };
 }

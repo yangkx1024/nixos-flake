@@ -22,12 +22,10 @@
       # The compositor draws borders and decorations.
       hide_window_decorations = true;
     };
-    # Rendered by noctalia's kitty template. Its post_hook, which would add
-    # this include and SIGUSR1 kitty, dies touching the read-only kitty.conf
-    # symlink; harmless, since the include is here and kitty's
+    # Rendered by Pollen's community kitty template; kitty's
     # auto_reload_config (on by default) picks up the new theme file.
     extraConfig = ''
-      include themes/noctalia.conf
+      include themes/pollen-theme.conf
     '';
   };
 }

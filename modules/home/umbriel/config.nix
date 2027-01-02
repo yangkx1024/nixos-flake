@@ -6,18 +6,13 @@
   cursor = config.home.pointerCursor;
 in {
   programs.umbriel.settings = {
-    # Written by noctalia's umbriel template: border, overview and scratchpad
-    # colors. The main file is applied after its includes, so it would win
-    # over noctalia.toml on any key both set. config.toml is a store symlink;
-    # this serializes exactly as assets/templates/umbriel/apply.sh would
-    # write it, so the hook finds nothing to change and never tries to
-    # replace the file. default.nix checks that at build time.
-    include.optional.files = ["noctalia.toml"];
+    # Written by Pollen: border, overview and scratchpad colors. Pollen's
+    # session profile would include it, but this file replaces that profile.
+    # The main file is applied after its includes, so it would win over
+    # pollen-theme.toml on any key both set.
+    include.optional.files = ["pollen-theme.toml"];
 
-    general = {
-      autostart = ["noctalia"];
-      show_cheatsheet = false;
-    };
+    general.show_cheatsheet = false;
 
     input = {
       keyboard = {

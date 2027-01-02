@@ -10,6 +10,7 @@
     ./nfs.nix
     ./nh.nix
     ./umbriel.nix
+    ./pollen.nix
     ./nix-ld.nix
     ./packages.nix
     ./printing.nix
@@ -19,7 +20,6 @@
     ./services.nix
     ./steam.nix
     ./system.nix
-    ./thunar.nix
     ./usbeehive.nix
     ./user.nix
     ./virtualisation.nix

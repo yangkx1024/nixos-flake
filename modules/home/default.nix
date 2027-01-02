@@ -21,6 +21,7 @@
     ./tealdeer.nix
     ./virtmanager.nix
     ./noctalia.nix
+    ./pollen.nix
     ./xdg.nix
     ./terminals/ghostty.nix
     ./terminals/kitty.nix

@@ -32,8 +32,8 @@ _: {
       })
 
       hl.window_rule({
-        name = "Thunar",
-        match = { class = [[^([Tt]hunar|org.gnome.Nautilus|[Pp]cmanfm-qt|dev.noctalia.luciole)$]] },
+        name = "FileManager",
+        match = { class = [[^(org.gnome.Nautilus|[Pp]cmanfm-qt|dev.noctalia.luciole)$]] },
         tag = "+file-manager",
       })
 
@@ -154,13 +154,6 @@ _: {
         float = true,
         center = true,
         size = { "420", "680" },
-      })
-
-      hl.window_rule({
-        name = "ThunarFileMgr",
-        match = { class = [[([Tt]hunar)]], title = [[negative:(.*[Tt]hunar.*)]] },
-        center = true,
-        float = true,
       })
 
       hl.window_rule({

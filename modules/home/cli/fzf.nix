@@ -13,17 +13,14 @@
   preview = "'[ -d {} ] && eza --tree --level=2 --colour=always {} || bat --style=numbers --color=always --line-range :500 {}'";
   previewWindow = "right:60%:wrap";
 
-  # Rendered by noctalia's community "fzf" template (modules/home/noctalia.nix).
-  # It is a shell snippet that appends --color options to FZF_DEFAULT_OPTS, so
-  # it has to be sourced rather than pointed at. Reset to the options below
-  # first: nested shells inherit the already-themed variable and would
-  # otherwise stack another copy of the palette on top each time.
-  themeFile = "${config.xdg.configHome}/fzf/themes/noctalia.sh";
+  # Rendered by Pollen's community "fzf" template (modules/home/pollen.nix): a
+  # list of --color options, which fzf reads on every run ahead of
+  # FZF_DEFAULT_OPTS. fzf exits on a missing file, hence the guard for the
+  # window before Pollen's first render.
+  themeFile = "${config.xdg.configHome}/fzf/pollen-theme.opts";
   loadTheme = ''
     if [ -r "${themeFile}" ]; then
-      FZF_DEFAULT_OPTS=
-      . "${themeFile}"
-      export FZF_DEFAULT_OPTS=${lib.escapeShellArg (lib.concatStringsSep " " config.programs.fzf.defaultOptions)}" $FZF_DEFAULT_OPTS"
+      export FZF_DEFAULT_OPTS_FILE="${themeFile}"
     fi
   '';
 in {

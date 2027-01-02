@@ -6,10 +6,8 @@
       cudaSupport = true;
     };
     settings = {
-      # Rendered to btop/themes/noctalia.theme by noctalia's builtin template.
-      # Its apply hook can't write btop.conf (a store symlink), but once this is
-      # set it skips the write and just signals running btops to reload.
-      color_theme = "noctalia";
+      # Rendered to btop/themes/pollen-theme.theme by Pollen's community template.
+      color_theme = "pollen-theme";
       vim_keys = true;
       rounded_corners = true;
       proc_tree = true;

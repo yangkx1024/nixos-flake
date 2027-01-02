@@ -1,0 +1,19 @@
+--- a/crates/immurok-daemon/src/socket.rs	2027-01-02 14:17:13.043639364 +0800
++++ b/crates/immurok-daemon/src/socket.rs	2027-01-02 14:17:13.058129882 +0800
+@@ -368,7 +368,15 @@
+     // reset shows up in the CLI as "Connection reset by peer", which tells
+     // the user nothing.
+     let tier = tier_of(line);
+-    if let Err(e) = authorize(tier, peer_uid).await {
++    // Pollen's lock screen runs its fingerprint PAM service in an unprivileged
++    // helper, as the session's user. Let the device owner ask for that one
++    // service; handle_auth still checks that the request is for the owner.
++    let owner_unlock = tier == Tier::Auth
++        && line.split(':').nth(2) == Some("pollen-unlock-fingerprint")
++        && crate::session::owner_uid() == Some(peer_uid);
++    if owner_unlock {
++        info!("AUTH accepted from the owner's lock screen (uid {})", peer_uid);
++    } else if let Err(e) = authorize(tier, peer_uid).await {
+         let verb = line.split(':').next().unwrap_or("");
+         match deny_log_gate(peer_uid, tier) {
+             Some(0) => warn!("Denied {:?} request ({}) from uid {}: {}", tier, verb, peer_uid, e),

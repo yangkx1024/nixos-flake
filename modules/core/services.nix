@@ -18,7 +18,6 @@
       ports = [22]; # Opened in the firewall by openFirewall (default true)
     };
     blueman.enable = true; # Bluetooth Support
-    tumbler.enable = true; # Image/video preview
     gnome.gnome-keyring.enable = true;
 
     smartd = {

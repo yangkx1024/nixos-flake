@@ -22,6 +22,10 @@ in
 
     src = immurok-src;
 
+    # The daemon takes PAM requests from root and polkitd only; Pollen's lock
+    # screen authenticates as the session's user (modules/core/immurok.nix).
+    patches = [./immurok-pollen-unlock.patch];
+
     cargoLock.lockFile = "${immurok-src}/Cargo.lock";
 
     nativeBuildInputs = [

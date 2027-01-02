@@ -46,9 +46,11 @@
         source = "builtin";
         builtin = "Ayu";
 
+        # Only what is Hyprland's own; the apps follow Pollen
+        # (modules/home/pollen.nix).
         templates = {
-          builtin_ids = ["gtk3" "gtk4" "kcolorscheme" "qt" "hyprland" "umbriel" "btop" "ghostty" "kitty" "luciole"];
-          community_ids = ["bat" "fzf" "herdr" "hyprtoolkit" "lazygit" "neovim" "zed"];
+          builtin_ids = ["hyprland"];
+          community_ids = ["herdr" "hyprtoolkit"];
         };
       };
 
@@ -109,7 +111,7 @@
 
       dock = {
         enabled = false;
-        pinned = ["thunar" "google-chrome" "steam" "dev.zed.Zed"];
+        pinned = ["dev.noctalia.luciole" "google-chrome" "steam" "dev.zed.Zed"];
       };
 
       bar.main = {

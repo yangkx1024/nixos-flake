@@ -5,15 +5,14 @@
 }: let
   inherit (vars) gitUsername gitEmail;
 
-  # noctalia's community "lazygit" template renders a gui.theme block here. Its
-  # apply hook splices that into config.yml, which can't work with a read-only
-  # store symlink, so layer the file on top with LG_CONFIG_FILE instead (later
-  # files override earlier ones). lazygit refuses to start if a listed file is
-  # missing, hence the guard for the window before noctalia's first render.
+  # Pollen's community "lazygit" template renders a gui.theme block here;
+  # layer the file on top with LG_CONFIG_FILE (later files override earlier
+  # ones). lazygit refuses to start if a listed file is missing, hence the
+  # guard for the window before Pollen's first render.
   lazygitDir = "${config.xdg.configHome}/lazygit";
   loadLazygitTheme = ''
-    if [ -r "${lazygitDir}/themes/noctalia.yml" ]; then
-      export LG_CONFIG_FILE="${lazygitDir}/config.yml,${lazygitDir}/themes/noctalia.yml"
+    if [ -r "${lazygitDir}/themes/pollen-theme.yml" ]; then
+      export LG_CONFIG_FILE="${lazygitDir}/config.yml,${lazygitDir}/themes/pollen-theme.yml"
     fi
   '';
 in {

@@ -14,6 +14,22 @@ in {
     };
   };
 
+  # Pollen's community "ghostty" template writes the theme but leaves the
+  # reload to the user: helper processes share Ghostty's name, so it sends no
+  # signal. Ask the running app over D-Bus instead, without starting one.
+  systemd.user.paths.ghostty-pollen-theme = {
+    Unit.Description = "Watch Pollen's Ghostty theme";
+    Path.PathChanged = "${ghostHome}/themes/pollen-theme";
+    Install.WantedBy = ["default.target"];
+  };
+  systemd.user.services.ghostty-pollen-theme = {
+    Unit.Description = "Reload Ghostty after Pollen renders its theme";
+    Service = {
+      Type = "oneshot";
+      ExecStart = "-${pkgs.systemd}/bin/busctl --user --auto-start=no call com.mitchellh.ghostty /com/mitchellh/ghostty org.gtk.Actions Activate sava{sv} reload-config 0 0";
+    };
+  };
+
   programs.ghostty = {
     enable = true;
     package = pkgs.ghostty;
@@ -22,7 +38,7 @@ in {
     clearDefaultKeybinds = true;
     settings = {
       custom-shader = shaderFile;
-      theme = "noctalia";
+      theme = "pollen-theme";
       # Animate only the focused surface. "always" keeps the loop running
       # unfocused too (so the cursor trail can't freeze mid-warp), but since
       # 1.4.0's GTK renderer rewrite it pins the iGPU at ~95% on 4K

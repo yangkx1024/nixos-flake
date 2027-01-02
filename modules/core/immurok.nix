@@ -44,5 +44,13 @@ in {
       modulePath = pamModule;
       args = ["timeout=10"];
     };
+    # Pollen's lock screen ignores logind's Unlock, which is how the daemon
+    # unlocks other lockers. When this service exists, the lock screen runs it
+    # beside the password prompt, as the user; the daemon is patched to
+    # answer (pkgs/immurok.nix).
+    pollen-unlock-fingerprint.text = ''
+      auth required ${pamModule}
+      account required ${config.security.pam.package}/lib/security/pam_unix.so
+    '';
   };
 }

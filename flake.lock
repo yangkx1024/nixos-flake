@@ -287,6 +287,26 @@
         "type": "github"
       }
     },
+    "pollen": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798856403,
+        "narHash": "sha256-L3u0dzkwy+uNth9D2RVo7v5FpwOyWCWuQyxuo6QklQc=",
+        "owner": "noctalia-dev",
+        "repo": "pollen",
+        "rev": "bdf3d3a38ce0e934a2dd4437a054a87a18befe7a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "pollen",
+        "type": "github"
+      }
+    },
     "rex": {
       "inputs": {
         "nixpkgs": [
@@ -313,6 +333,7 @@
         "msime": "msime",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs_2",
+        "pollen": "pollen",
         "rex": "rex",
         "umbriel": "umbriel",
         "usbeehive": "usbeehive"

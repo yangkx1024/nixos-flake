@@ -17,7 +17,7 @@
   # grim can't pick a window here).
   # Setting keybinds replaces every built-in bind. Umbriel's built-in
   # touchpad gestures and Mod+drag move/resize work without one.
-  noctalia = args: "spawn noctalia msg ${args}";
+  pollen = args: "spawn pollen-msg ${args}";
   shots = "$HOME/Pictures/Screenshots/Screenshot from $(date +'%Y-%m-%d %H-%M-%S').png";
   once = action: {
     inherit action;
@@ -58,27 +58,26 @@ in {
     {
       "Mod+Shift+Slash" = once "cheatsheet-toggle";
 
-      # ============= NOCTALIA =============
-      "Mod+Space" = noctalia "panel-toggle launcher";
-      "Mod+M" = noctalia "panel-toggle control-center notifications";
-      "Mod+Shift+V" = noctalia "panel-toggle clipboard";
-      "Mod+Alt+P" = noctalia "settings-toggle";
-      "Mod+Comma" = noctalia "settings-toggle";
-      "Mod+Ctrl+L" = noctalia "session lock";
-      "Mod+Shift+W" = noctalia "panel-toggle wallpaper";
-      "Mod+Shift+X" = noctalia "panel-toggle session";
-      "Mod+N" = noctalia "panel-toggle control-center";
-      "Mod+Shift+R" = "spawn pkill -x noctalia; sleep 0.3; noctalia";
-      # Noctalia's switcher, as on Hyprland; Umbriel has none of its own.
-      "Mod+Tab" = noctalia "window-switcher";
-      "Alt+Tab" = noctalia "window-switcher";
+      # ============= POLLEN =============
+      "Mod+Space" = pollen "panel-toggle launcher";
+      "Mod+M" = pollen "panel-toggle control-center notifications";
+      "Mod+Shift+V" = pollen "panel-toggle clipboard";
+      "Mod+Alt+P" = pollen "settings-toggle";
+      "Mod+Comma" = pollen "settings-toggle";
+      "Mod+Ctrl+L" = "session-lock";
+      "Mod+Shift+W" = pollen "panel-toggle wallpaper";
+      "Mod+Shift+X" = pollen "panel-toggle session";
+      "Mod+N" = pollen "panel-toggle control-center";
+      "Mod+Shift+R" = "spawn pollen-session --restart-desktop";
+      "Mod+Tab" = "window-switcher-hold";
+      "Alt+Tab" = "window-switcher-hold";
 
       # ============= APPS =============
       # app2unit starts each app in its own scope under app.slice, as
-      # noctalia's launcher does.
+      # Pollen's launcher does.
       "Mod+Return" = "spawn app2unit -- ${terminal}";
       "Mod+B" = "spawn app2unit -- ${browser}";
-      "Mod+T" = "spawn app2unit -- thunar";
+      "Mod+T" = "spawn app2unit -- luciole";
       "Mod+Alt+M" = "spawn pavucontrol";
 
       # ============= SCREENSHOTS =============

@@ -84,7 +84,7 @@ in {
       hl.bind(mainMod .. " + SHIFT + G",    hl.dsp.exec_cmd("hyprshot -m window -o $HOME/Pictures/Screenshots"))
       hl.bind(mainMod .. " + ALT + G",      hl.dsp.exec_cmd("hyprshot -m region -o $HOME/Pictures/Screenshots"))
       hl.bind(mainMod .. " + ALT + C",      hl.dsp.exec_cmd("hyprpicker -a"))
-      hl.bind(mainMod .. " + T",            hl.dsp.exec_cmd("app2unit -- thunar"))
+      hl.bind(mainMod .. " + T",            hl.dsp.exec_cmd("app2unit -- luciole"))
       hl.bind(mainMod .. " + ALT + M",      hl.dsp.exec_cmd("pavucontrol"))
 
       -- ============= WINDOW MANAGEMENT =============
