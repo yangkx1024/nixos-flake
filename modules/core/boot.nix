@@ -8,6 +8,7 @@
     loader.efi.canTouchEfiVariables = true;
     # Skip the menu wait; hold Space during firmware handoff to get it back.
     loader.timeout = 0;
+    tmp.cleanOnBoot = true;
     # Appimage Support
     binfmt.registrations.appimage = {
       wrapInterpreterInShell = false;
