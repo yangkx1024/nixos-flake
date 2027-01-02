@@ -185,7 +185,7 @@ in {
       "XF86MonBrightnessUp" = locked "spawn brightnessctl set +5%";
     }
     // lib.mergeAttrsList (map (i: {
-      "Mod+${i}" = "workspace-switch ${i}";
-      "Mod+Shift+${i}" = "column-move-to-workspace ${i}";
+      "Mod+${i}" = "workspace-switch --index ${i}";
+      "Mod+Shift+${i}" = "column-move-to-workspace --index ${i}";
     }) (map toString (lib.range 1 9)));
 }
